@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoostX AI - Automated Trading Solution</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3a86ff;
+        }
+        
+        /* Animated CTA Button */
+        .cta-button {
+            position: relative;
+            background: linear-gradient(90deg, #3a86ff 0%, #8338ec 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(58, 134, 255, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(58, 134, 255, 0.6);
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Pulse Animation */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(58, 134, 255, 0.7);
+            }
+            70% {
+                transform: scale(1.03);
+                box-shadow: 0 0 0 10px rgba(58, 134, 255, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(58, 134, 255, 0);
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, #0a0e17 0%, #000000 100%);
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #3a86ff 0%, #8338ec 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #b8c2d8;
+        }
+        
+        .profit-display {
+            background: rgba(58, 134, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            border: 1px solid rgba(58, 134, 255, 0.3);
+        }
+        
+        .profit-display h3 {
+            color: #3a86ff;
+            margin-bottom: 10px;
+        }
+        
+        /* How It Works Section */
+        .how-it-works {
+            padding: 80px 0;
+            background: rgba(11, 19, 43, 0.7);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 36px;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .step {
+            flex-basis: 30%;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3a86ff 0%, #8338ec 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+        }
+        
+        .step h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .step p {
+            color: #b8c2d8;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #b8c2d8;
+            font-size: 14px;
+            background-color: #000000;
+        }
+        
+        @media (max-width: 768px) {
+            .steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                flex-basis: 100%;
+                margin-bottom: 40px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+    
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1768892013964486');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1768892013964486&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">BoostX AI</div>
+            <a href="https://t.me/+P2mlrN5CB7c2ODk8" class="cta-button pulse">Get Started Now</a>
+        </header>
+        
+        <section class="hero">
+            <h1>Deje que la IA opere por usted y gane más de 2500 $ al día</h1>
+            <p>Nuestra avanzada inteligencia artificial analiza los mercados 24 horas al día, 7 días a la semana, y ejecuta operaciones rentables automáticamente mientras usted duerme, trabaja o se relaja..</p>
+            
+            <div class="profit-display">
+                <h3>Beneficio medio diario: 2.500 - 3.500 $.</h3>
+                <p>Basado en el rendimiento de los últimos 30 días con un capital inicial de 700 $.</p>
+            </div>
+            
+            <a href="https://t.me/+P2mlrN5CB7c2ODk8" class="cta-button pulse">Empiece a ganar hoy mismo →</a>
+        </section>
+    </div>
+    
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Cómo funciona BoostX</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">1</div>
+                    <h3>Conecte su cuenta</h3>
+                    <p>Vincule de forma segura su cuenta de operaciones con nuestra plataforma en sólo 2 minutos.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <h3>Establezca sus preferencias</h3>
+                    <p>Elija su nivel de riesgo, los mercados y el importe de la inversión. O utilice nuestros ajustes recomendados por la IA.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <h3>Vea cómo la IA negocia por usted</h3>
+                    <p>Nuestro algoritmo trabaja 24/7 para encontrar y ejecutar las operaciones más rentables de forma automática.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>© 2025 BoostX AI. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
